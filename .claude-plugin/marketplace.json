@@ -1,0 +1,12 @@
+{
+  "name": "youtube-analytics",
+  "owner": { "name": "arsgrigyan" },
+  "description": "A read-only YouTube Analytics MCP server for Claude.",
+  "plugins": [
+    {
+      "name": "youtube-analytics",
+      "source": "./plugins/youtube-analytics",
+      "description": "Read-only analytics for your own YouTube channel."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dist-test/
+
+credentials/
+tokens/
+
+.env
+.env.local
+
+*.log
+.DS_Store
+
+# Scratch/debug scripts (never intended to be committed)
+_debug.mjs
+_validate.mjs
+
+# IntelliJ / JetBrains project files (machine-specific)
+.idea/
+*.iml

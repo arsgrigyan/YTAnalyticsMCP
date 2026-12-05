@@ -1,0 +1,32 @@
+{
+  "name": "youtube-analytics-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server and Claude plugin for your own YouTube channel analytics.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "auth": "tsc && node dist/auth/authenticate.js",
+    "auth:status": "tsc && node dist/auth/authenticate.js --status",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/unit/*.test.js",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "dotenv": "^17.4.2",
+    "google-auth-library": "10.5.0",
+    "googleapis": "^176.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "esbuild": "0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

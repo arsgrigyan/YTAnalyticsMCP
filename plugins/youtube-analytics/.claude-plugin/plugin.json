@@ -1,0 +1,42 @@
+{
+  "name": "youtube-analytics",
+  "displayName": "YouTube Analytics",
+  "version": "0.1.0",
+  "description": "Read-only analytics for your own YouTube channel: views, watch time, retention curves, traffic sources, audience, revenue, impressions/CTR and launch comparisons.",
+  "license": "MIT",
+  "homepage": "https://github.com/arsgrigyan/YTAnalyticsMCP",
+  "repository": "https://github.com/arsgrigyan/YTAnalyticsMCP",
+  "keywords": ["youtube", "analytics", "mcp"],
+  "userConfig": {
+    "google_client_id": {
+      "type": "string",
+      "title": "Google OAuth client ID",
+      "description": "Client ID of your own Google Cloud OAuth client (type: Desktop app). Ends with .apps.googleusercontent.com. See the README for the 5-minute setup.",
+      "required": true
+    },
+    "google_client_secret": {
+      "type": "string",
+      "title": "Google OAuth client secret",
+      "description": "Client secret of the same OAuth client. Kept in your system's secure credential store.",
+      "required": true,
+      "sensitive": true
+    },
+    "revenue_currency": {
+      "type": "string",
+      "title": "Show revenue in",
+      "description": "3-letter code of the currency to show revenue in, e.g. USD or EUR. YouTube converts the figures for you, so it doesn't need to match the currency you're paid in.",
+      "default": "USD"
+    }
+  },
+  "mcpServers": {
+    "youtube-analytics": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "env": {
+        "GOOGLE_CLIENT_ID": "${user_config.google_client_id}",
+        "GOOGLE_CLIENT_SECRET": "${user_config.google_client_secret}",
+        "REVENUE_CURRENCY": "${user_config.revenue_currency}"
+      }
+    }
+  }
+}
