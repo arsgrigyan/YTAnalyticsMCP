@@ -1,7 +1,7 @@
 {
   "name": "youtube-analytics",
   "displayName": "YouTube Analytics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only analytics for your own YouTube channel: views, watch time, retention curves, traffic sources, audience, revenue, impressions/CTR and launch comparisons.",
   "license": "MIT",
   "homepage": "https://github.com/arsgrigyan/YTAnalyticsMCP",

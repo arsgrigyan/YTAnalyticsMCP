@@ -59811,41 +59811,46 @@ var periodSchema = external_exports.object({
   start_date: dateStringSchema,
   end_date: dateStringSchema
 });
+async function comparePeriods(analyticsService2, input) {
+  const { current_period: cur, previous_period: prev } = input;
+  for (const p of [cur, prev]) {
+    if (p.start_date > p.end_date) {
+      throw new InvalidDateRangeError("start_date must not be after end_date.");
+    }
+  }
+  const [current, previous] = await Promise.all([
+    analyticsService2.getChannelOverview({ startDate: cur.start_date, endDate: cur.end_date }),
+    analyticsService2.getChannelOverview({ startDate: prev.start_date, endDate: prev.end_date })
+  ]);
+  const changes = {
+    views: change(previous.views, current.views),
+    watchTime: change(previous.watchTimeHours, current.watchTimeHours),
+    subscribers: change(previous.netSubscribers, current.netSubscribers)
+  };
+  if (current.estimatedRevenue !== null && previous.estimatedRevenue !== null) {
+    changes.estimatedRevenue = change(previous.estimatedRevenue, current.estimatedRevenue);
+  }
+  return {
+    comparison: `Change from ${prev.start_date}\u2013${prev.end_date} (previous) to ${cur.start_date}\u2013${cur.end_date} (current). Positive means the current period is higher.`,
+    current,
+    previous,
+    changes
+  };
+}
 function registerComparePeriodsTool(server2, analyticsService2) {
   server2.registerTool(
     "compare_periods",
     {
       title: "Compare Periods",
-      description: "Compare channel performance between two date ranges (e.g. last 28 days vs. the 28 days before that): views, watch time, and net subscribers, with absolute and percentage change for each.",
+      description: "Compare channel performance between two date ranges: views, watch time, net subscribers (and revenue when available), with the absolute and percentage change from previous_period to current_period. Put the period being judged in current_period and the one it is measured against in previous_period, e.g. this month vs. last month: positive means growth.",
       inputSchema: {
-        period_a: periodSchema,
-        period_b: periodSchema
+        current_period: periodSchema.describe("The period being judged, usually the more recent one (e.g. this month)."),
+        previous_period: periodSchema.describe("The baseline it is compared against (e.g. last month).")
       }
     },
     async (input) => {
       try {
-        for (const p of [input.period_a, input.period_b]) {
-          if (p.start_date > p.end_date) {
-            throw new InvalidDateRangeError("start_date must not be after end_date.");
-          }
-        }
-        const [overviewA, overviewB] = await Promise.all([
-          analyticsService2.getChannelOverview({ startDate: input.period_a.start_date, endDate: input.period_a.end_date }),
-          analyticsService2.getChannelOverview({ startDate: input.period_b.start_date, endDate: input.period_b.end_date })
-        ]);
-        const changes = {
-          views: change(overviewA.views, overviewB.views),
-          watchTime: change(overviewA.watchTimeHours, overviewB.watchTimeHours),
-          subscribers: change(overviewA.netSubscribers, overviewB.netSubscribers)
-        };
-        if (overviewA.estimatedRevenue !== null && overviewB.estimatedRevenue !== null) {
-          changes.estimatedRevenue = change(overviewA.estimatedRevenue, overviewB.estimatedRevenue);
-        }
-        return toolResult({
-          periodA: overviewA,
-          periodB: overviewB,
-          changes
-        });
+        return toolResult(await comparePeriods(analyticsService2, input));
       } catch (error51) {
         if (error51 instanceof InvalidDateRangeError) {
           return toolError(error51.message, "INVALID_DATE_RANGE");
@@ -60682,7 +60687,7 @@ function registerVideoAnalyticsTool(server2, analyticsService2, videoService2) {
 }
 
 // src/index.ts
-var VERSION = "0.1.0";
+var VERSION = "0.1.1";
 var server = new McpServer({
   name: "youtube-analytics-mcp",
   version: VERSION

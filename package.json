@@ -1,6 +1,6 @@
 {
   "name": "youtube-analytics-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only MCP server and Claude plugin for your own YouTube channel analytics.",
   "license": "MIT",
   "private": true,

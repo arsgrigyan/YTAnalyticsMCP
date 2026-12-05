@@ -25,7 +25,7 @@ import { registerTrafficSourcesTool } from "./tools/traffic-sources.js";
 import { registerVideoAnalyticsTool } from "./tools/video-analytics.js";
 import { toolError } from "./utils/errors.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 const server = new McpServer({
   name: "youtube-analytics-mcp",

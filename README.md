@@ -121,7 +121,7 @@ Then try: *"How did my channel do in the last 28 days?"*
 | `get_traffic_sources` | Views and watch time by traffic source (search, suggested, Shorts feed, external…), channel-wide or per video. |
 | `get_audience_breakdown` | Audience by country, age group or gender. |
 | `get_revenue_analytics` | Revenue totals, or broken down by video or day. Returns `available: false` instead of made-up numbers if revenue data isn't accessible. |
-| `compare_periods` | Two date ranges side by side, with absolute and percentage change. |
+| `compare_periods` | A period against an earlier baseline (e.g. this month vs. last month), with absolute and percentage change. |
 | `get_impressions_and_ctr` | Thumbnail impressions and click-through rate. **Async**, see below. |
 | `run_custom_report` | Ad-hoc Analytics queries, limited to an allowlist of metrics and dimensions. |
 | `get_audience_retention` | Retention curve for one video: `audienceWatchRatio` (share of viewers still watching; above 1.0 with rewatches) and `relativeRetentionPerformance` (vs YouTube videos of similar length, 0.5 = median) at each ~1% of runtime. `sample_every` defaults to 5 (~20 points); pass 1 for the full curve. Dates default to publish date through yesterday. |
